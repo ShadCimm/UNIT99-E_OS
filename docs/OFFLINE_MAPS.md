@@ -125,57 +125,6 @@ Internal Storage/
 
 Then open `SET > MAP` and tap `IMPORT PIPCAR RADIO/CUSTOM_MAPS`. Android 11 and newer may require All Files Access for Pip-OS to scan these shared folders.
 
-## Legacy Catalog Folder Placement
-
-The app also recognizes the older `PipCarMaps` folder pattern for catalog-specific packages. This is separate from the first-class custom importer above and is useful for exact catalog filenames or troubleshooting.
-
-Common internal storage paths:
-
-```text
-Internal Storage/
-  PipCarMaps/
-    spain.map
-    spain.poi
-```
-
-Region subfolder by region id:
-
-```text
-Internal Storage/
-  PipCarMaps/
-    spain/
-      spain.map
-      spain.poi
-```
-
-Region subfolder by Mapsforge slug:
-
-```text
-Internal Storage/
-  PipCarMaps/
-    great-britain/
-      great-britain.map
-      great-britain.poi
-```
-
-Removable storage patterns may also work:
-
-```text
-USB or SD Root/
-  PipCarMaps/
-```
-
-```text
-USB or SD Root/
-  Android/
-    data/
-      com.pipcar.launcher/
-        files/
-          PipCarMaps/
-```
-
-Always match the exact filenames shown in `SET > MAP > PACKAGE CONTENTS`.
-
 ## Map Package Storage
 
 After download or import, Pip-OS stores map data privately under the app's internal files area. You normally do not need to manage that folder manually. Custom imports are copies; their source files remain untouched.
