@@ -56,6 +56,7 @@ Speed tap actions:
 - Open Android system Recents.
 - Open Android Auto through `com.imotor.phoneconnect`.
 - Open CarPlay through `com.imotor.phoneconnect`.
+- Open a user-entered Android package or explicit `package/activity` target.
 
 ## DASH
 
@@ -66,6 +67,8 @@ UI elements:
 - Center divider.
 - Optional expanded map view.
 - Widget picker overlay.
+- Music Visualizer with Waveform, Equalizer, and Spectrum modes.
+- Road View with direction and speed-limit circles, centered settlement/road text, and a GPS-driven perspective road.
 
 Gestures and controls:
 
@@ -76,9 +79,11 @@ Gestures and controls:
 | Swipe up/down | A dashboard widget slot | Changes that slot to another widget |
 | Double tap | A `MAP` widget slot | Expands the map to full dashboard area |
 | Double tap | Expanded map | Returns map to normal split layout |
+| Double tap | A `MUSIC VISUALIZER` widget | Cycles Waveform, Equalizer, and Spectrum modes |
 | Long press | Expanded map | Opens the widget picker for that map slot |
 | Tap `NEAR/MID/FAR` | Map widget | Cycles map zoom preset |
 | Tap media controls | Media widget | Previous, play/pause, next |
+| Tap the compact left/right triangles | Media widget during local Radio playback | Changes to the previous/next local station |
 | Tap app shortcuts | Speedometer/media widget | Launches configured app |
 
 ## RADIO
@@ -87,9 +92,11 @@ UI elements:
 
 - Station list on the left.
 - `EXTERNAL MUSIC PLAYER` station.
-- Waveform display on the right.
+- `FAVOURITE RADIO MIX` station.
+- Waveform, Equalizer, or Spectrum visualizer on the right.
 - Track title and artist.
 - Previous, play/pause, and next controls.
+- A compact favorite star beside each local station.
 
 Controls:
 
@@ -97,6 +104,9 @@ Controls:
 |---|---|
 | Tap a station | Selects it and starts playback if it is a local station |
 | Tap `EXTERNAL MUSIC PLAYER` | Stops local radio and resumes/controls the last external media app if available |
+| Tap `FAVOURITE RADIO MIX` | Shuffles songs from all favorite local stations |
+| Tap the star beside a local station | Adds/removes that station from favorites |
+| Double tap the visualizer | Cycles Waveform, Equalizer, and Spectrum; Radio remembers its mode separately from the dashboard |
 | Tap previous | Previous track, or restart current local track if more than 3 seconds in |
 | Tap play/pause | Toggles playback |
 | Tap next | Skips to next track |
@@ -119,6 +129,10 @@ Controls:
 |---|---|
 | Tap `QUICK CONNECT` | Connects to the saved OBD-II device |
 | Tap `DISCONNECT` | Disconnects the OBD-II adapter |
+| Long press the center image | Opens the center-image selector |
+| Tap a preset or custom image | Selects the `UNIT 99-E`, `GEAR VAULT BOY`, `VAULT-TEC`, or imported PNG image |
+| Tap `[ X ]` beside a custom image | Removes that imported image from the selector |
+| Tap `MONOCHROME` or `COLOR + TINT` | Changes the selected image composition |
 
 ## APPS
 
@@ -152,7 +166,12 @@ Controls:
 | Drag a slider | Changes a numeric value |
 | Tap a shortcut slot | Opens an app picker |
 | Tap a map row | Makes that map region primary |
+| Tap `SET`/`ON` on an installed map row | Enables an inactive map and makes it primary, or disables an active map while preserving at least one active map |
 | Tap `GET` | Downloads a map package |
 | Tap `LOAD` | Opens file picker for local map files |
+| Tap `IMPORT CUSTOM FILES` | Imports custom `.map`/`.poi` files as first-class map entries |
+| Tap `IMPORT PIPCAR RADIO/CUSTOM_MAPS` | Imports supported files from shared `PipCarRadio/custom_maps` folders |
 | Tap `DEL` | Deletes an installed map package |
 | Tap `FAV` | Adds/removes a map favorite |
+| Tap `SCAN` under OBD-II | Scans remembered and nearby Classic/BLE Bluetooth devices |
+| Tap a discovered OBD device | Attempts a connection and ELM327 validation, then saves a successful adapter |

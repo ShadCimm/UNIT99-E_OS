@@ -5,28 +5,38 @@ Pip-OS can show live vehicle information from a Bluetooth ELM327 OBD-II adapter.
 ## What You Need
 
 - A vehicle with an OBD-II port.
-- A Bluetooth ELM327-compatible adapter.
+- A powered, discoverable Bluetooth ELM327-compatible adapter.
 - Android Bluetooth enabled.
-- The adapter paired in Android settings before using Pip-OS.
+- Bluetooth scan/connect permission granted to Pip-OS.
 
-Pip-OS does not pair the adapter for you. Pair it in Android first.
+Pairing the adapter in Android settings first is optional. Pip-OS tries a direct connection before it requests a bond.
 
-## Pair the Adapter
+Pip-OS scans both Classic Bluetooth and BLE advertisements so it can show as many nearby devices as Android exposes. The ELM327 data connection itself uses the Classic Bluetooth Serial Port Profile (SPP), so BLE-only OBD adapters are not supported by this connection path.
+
+## Find and Select the Adapter
 
 1. Plug the ELM327 adapter into the car's OBD-II port.
 2. Turn the ignition/accessory power on.
-3. Open Android Bluetooth settings.
-4. Pair with the adapter.
-5. Common pairing PINs are `0000` or `1234`, depending on the adapter.
+3. Open `SET > OBD-II`.
+4. Tap `SCAN` and allow the scan to finish. Pip-OS combines remembered paired devices with two Classic discovery passes and a staged BLE scan, and joins a system scan that is already running. OBD auto-connect pauses during discovery.
+5. Tap the adapter in `NEARBY BLUETOOTH DEVICES`. `PAIRED` means Android already has a bond; `DIRECT` means it does not.
+6. Pip-OS connects and checks for a valid ELM327 response. A successful adapter is saved automatically by Bluetooth name and MAC address, and auto-connect is enabled.
+7. Optional: adjust the auto-connect retry interval from 5 to 300 seconds.
 
-## Select the Adapter in Pip-OS
+After the adapter has been saved, use `CONNECT` in `SET > OBD-II` or `QUICK CONNECT` on `STATS`.
 
-1. Open `SET`.
-2. Choose `OBD-II`.
-3. Under `SELECT PREFERRED DEVICE`, tap your paired ELM327 device.
-4. Optional: enable `AUTOCONNECT ON LAUNCH`.
-5. Optional: adjust retry interval from 5 to 300 seconds.
-6. Tap `CONNECT`, or go to `STATS` and use `QUICK CONNECT`.
+If a head unit rejects app-owned Classic discovery and exposes Android Companion Device Setup, Pip-OS opens Android's system-managed device picker automatically. Select the adapter there to continue validation and connection. Head units without that Android feature cannot provide this picker.
+
+## Connection Compatibility Fallback
+
+For the widest head-unit and adapter compatibility, Pip-OS tries the selected or saved MAC address in this order:
+
+1. Direct insecure SPP.
+2. Secure SPP.
+3. If both fail and the device is not paired, request a Bluetooth bond.
+4. After bonding, retry secure SPP.
+
+Android may show a pairing/PIN dialog during the secure or bonding stages. Common ELM327 PINs are `0000` and `1234`, but the correct value depends on the adapter. An adapter that accepts direct insecure SPP can connect without pairing.
 
 ## Live Data Shown
 
@@ -44,6 +54,8 @@ Pip-OS polls:
 | DTC codes | OBD mode `03`, read on demand |
 
 The app updates quickly while connected. Some low-cost adapters or vehicles may not support every value.
+
+The `S SPEED` stat uses OBD PID `010D`. Road View motion is separate and always uses GPS speed, including mock-route speed; OBD and demo OBD speed do not move the Road View road.
 
 ## STATS Screen
 
@@ -64,6 +76,24 @@ Warning colors:
 - Coolant is blue when cold and red when hot.
 - Voltage turns red when outside the configured safe range.
 
+## Center Image Customization
+
+Long-press the center image on `STATS` to open `SELECT CENTER IMAGE`.
+
+- Choose a built-in preset: `UNIT 99-E`, `GEAR VAULT BOY`, or `VAULT-TEC`.
+- Tap `ADD CUSTOM PNG` to import a transparent PNG through Android's file picker.
+- Tap `[ X ]` beside an imported image to remove it from the selector.
+- Choose `MONOCHROME` for theme coloring or `COLOR + TINT` to retain the image colors with a theme tint.
+- The image list grows only as needed and scrolls at its maximum height so the composition controls remain visible.
+
+On head units whose file picker is unavailable, put PNG files in one of these folders and tap `LOAD PIPCAR RADIO/CUSTOM_IMAGES`:
+
+- `Music/PipCarRadio/custom_images`
+- `Download/PipCarRadio/custom_images`
+- `PipCarRadio/custom_images` at the shared-storage root
+
+Android 11 and newer may require All Files Access for the shared-folder fallback.
+
 ## Reading Trouble Codes
 
 1. Connect OBD-II.
@@ -82,8 +112,12 @@ Demo mode simulates RPM, coolant, voltage, load, speed, and example DTC codes. I
 
 ## Troubleshooting
 
-- If no devices appear, pair the adapter in Android Bluetooth settings first.
-- If connect fails, confirm Bluetooth permission is granted.
+- If no devices appear, confirm the adapter is powered and discoverable, then allow the scan up to 45 seconds to complete.
+- On Android 12 and newer, grant both Nearby Devices permissions (`BLUETOOTH_SCAN` and `BLUETOOTH_CONNECT`).
+- On Android 11 and older, grant precise location and enable Android's Location switch while scanning.
+- If Classic discovery is unavailable and the head unit supports Android Companion Device Setup, use the system device picker that Pip-OS opens automatically. On head units without that feature, keep the adapter discoverable and retry the in-app scan.
+- If a device appears but validation fails, confirm it is an ELM327-compatible Classic SPP adapter rather than a BLE-only device.
+- If Android asks for a PIN during the final compatibility fallback, try the code supplied with the adapter; common defaults are `0000` and `1234`.
 - If the adapter connects but values stay blank, the adapter or vehicle may not support the queried PID.
 - If auto-connect loops too quickly, increase retry interval in `SET > OBD-II`.
 - If demo mode will not start, disconnect the real OBD adapter first.

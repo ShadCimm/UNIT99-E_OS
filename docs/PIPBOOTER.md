@@ -25,7 +25,7 @@ You do not need PipBooter if your head unit already opens Pip-OS normally when i
 
 ## Setup
 
-1. Install the main `pipOS_*.apk`.
+1. Install the main `UNIT99-E_OS_*.apk`.
 2. Set `Pip-OS` as the default Android Home app.
 3. Install `PipBooter.apk`.
 4. Open your head unit's system settings.
@@ -63,4 +63,3 @@ If the unit still opens the last-used app:
 1. Confirm the head unit startup/navigation setting points to `PipBooter`.
 2. Confirm PipBooter is installed and not blocked by battery/startup restrictions.
 3. Confirm Pip-OS is still the default Home app.
-

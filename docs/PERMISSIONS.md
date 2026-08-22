@@ -11,7 +11,9 @@ Used for:
 - Top-bar speed readout.
 - GPS info widget.
 - Current position on the offline map.
+- Road View position, GPS speed, and turn direction.
 - Heading/course information when available.
+- Nearby Bluetooth discovery on Android 11 and older.
 
 Permissions:
 
@@ -19,24 +21,28 @@ Permissions:
 - `ACCESS_COARSE_LOCATION`
 - `FOREGROUND_SERVICE_LOCATION`
 
-Precise location is recommended because approximate location is not accurate enough for a driving speedometer.
+Precise location is recommended because approximate location is not accurate enough for driving speed, map positioning, or Road View. Android 11 and older also require fine location permission, and may require the system Location switch to be enabled, while scanning for nearby Bluetooth devices.
 
 ## Storage and Media
 
 Used for:
 
-- Scanning `Music/PipCarRadio/` and `Downloads/PipCarRadio/`.
+- Scanning `Music/PipCarRadio/` and `Download/PipCarRadio/`.
 - Reading local audio files.
 - Reading `station.ini` files.
-- Loading map files selected by the user.
+- Importing custom `.map` and `.poi` files selected by the user.
+- Importing custom PNG images for the `STATS` center image.
+- Reading the `PipCarRadio/custom_maps` and `PipCarRadio/custom_images` shared-folder fallbacks.
 
 Permissions:
 
 - `READ_EXTERNAL_STORAGE` on older Android versions.
 - `WRITE_EXTERNAL_STORAGE` for legacy compatibility.
 - `READ_MEDIA_AUDIO` on Android 13+.
-- `READ_MEDIA_IMAGES` and `READ_MEDIA_VIDEO` may appear on some Android versions because the app declares media access.
-- `MANAGE_EXTERNAL_STORAGE` may be requested on Android 11+ so the app can scan normal folders and read `station.ini` files.
+- `READ_MEDIA_IMAGES` and `READ_MEDIA_VIDEO` may appear on some Android versions because the app declares media access. Android's document picker grants access to each selected custom PNG; All Files Access covers the shared-folder fallback.
+- `MANAGE_EXTERNAL_STORAGE` may be requested on Android 11+ so the app can scan normal folders, read `station.ini`, and use the custom map/image folder fallbacks.
+
+Shared-folder imports are searched in `Music/PipCarRadio`, `Download/PipCarRadio`, and `PipCarRadio` at the shared-storage root. Selected map files are copied into app-managed storage; their source files remain untouched.
 
 ## Internet and Network State
 
@@ -56,27 +62,32 @@ Offline maps do not require internet after the package is downloaded or manually
 
 Used for:
 
-- Listing already-paired Bluetooth devices.
-- Connecting to a selected ELM327 OBD-II adapter.
+- Combining remembered paired devices with live Classic Bluetooth and BLE scan results.
+- Connecting to and validating a selected ELM327 OBD-II adapter by MAC address.
+- Requesting a Bluetooth bond only as the final fallback after direct insecure and secure SPP attempts fail.
 - Monitoring Bluetooth on/off state for the HUD.
 
 Permissions:
 
 - `BLUETOOTH` and `BLUETOOTH_ADMIN` on older Android versions.
 - `BLUETOOTH_CONNECT` on Android 12+.
-- `BLUETOOTH_SCAN` is declared for Bluetooth discovery compatibility, but the app expects you to pair the adapter in Android settings first.
+- `BLUETOOTH_SCAN` on Android 12+.
+
+Android 12 and newer present `BLUETOOTH_SCAN` and `BLUETOOTH_CONNECT` as Nearby Devices access. The scan permission is declared with `neverForLocation`. Android 11 and older use fine location permission for nearby Bluetooth discovery.
+
+The adapter does not need to be paired in Android settings before scanning. Pip-OS tries insecure SPP, secure SPP, explicit bonding when necessary, and then a final secure retry. Android can display a PIN prompt if the adapter reaches the bonding fallback.
 
 ## Microphone / Audio Capture
 
 Used for:
 
-- Optional live radio waveform visualizer.
+- Optional live audio capture for the Radio and dashboard music visualizers.
 
 Permission:
 
 - `RECORD_AUDIO`
 
-This is only needed when `SET > EFFECTS > LIVE RADIO WAVEFORM` is enabled. Without it, the radio screen still shows a synthetic waveform.
+This is only needed when `SET > AUDIO > LIVE RADIO WAVEFORM` is enabled. Without it, the visualizers remain available but do not use live microphone/audio capture.
 
 ## Notification Access
 
@@ -140,4 +151,3 @@ Permissions:
 - `RECEIVE_BOOT_COMPLETED`
 - `FOREGROUND_SERVICE`
 - `FOREGROUND_SERVICE_SPECIAL_USE`
-

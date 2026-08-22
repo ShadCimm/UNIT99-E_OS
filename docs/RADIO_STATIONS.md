@@ -16,7 +16,7 @@ Fallback location:
 
 ```text
 Internal Storage/
-  Downloads/
+  Download/
     PipCarRadio/
 ```
 
@@ -97,9 +97,33 @@ If new files do not appear:
 2. Confirm the folder is named `PipCarRadio`.
 3. Fully close/reopen Pip-OS or reboot the head unit if the Radio screen has already cached the station list.
 
+## Favorites and FAVOURITE RADIO MIX
+
+Each local station has a compact star at the right side of its row:
+
+- Tap the empty star to add the station to favorites.
+- Tap the filled star to remove it.
+- Select `FAVOURITE RADIO MIX` to shuffle songs from every favorite station.
+
+The mix is empty until at least one local station is marked as a favorite. The star has a larger touch target than its visible icon so it is easier to use on a head unit.
+
+## Radio and Dashboard Visualizers
+
+The Radio screen and the dashboard `MUSIC VISUALIZER` support three modes:
+
+- `WAVEFORM`
+- `EQUALIZER`
+- `SPECTRUM`
+
+Double-tap the visualizer to cycle modes. Radio and dashboard modes are saved independently, so each location can keep a different display.
+
+Equalizer and Spectrum use filled segmented bars. Spectrum mirrors its frequencies with bass in the center and higher frequencies toward the edges. Shared sensitivity, waveform height, noise gate, response, bar/segment counts, Spectrum limit, live capture, and refresh controls are under `SET > AUDIO`.
+
+When Pip-OS is playing a local station, the dashboard media widget also shows compact left/right triangles for changing station. They are hidden for external media sessions.
+
 ## External Music Player
 
-The top station is always `EXTERNAL MUSIC PLAYER`. It controls the last external Android media app that had an active media session.
+The top station is always `EXTERNAL MUSIC PLAYER`. It displays information from and controls the last external Android media app that had an active media session.
 
 For best results:
 

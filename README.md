@@ -19,30 +19,34 @@ This release repo intentionally keeps the README text-first and does not embed s
 
 ## Quick Start
 
-1. Download the latest APK from this repository's release page, or place release APKs in the `releases/` folder if you mirror them in git.
+1. Download the latest APK from the [UNIT 99-E OS releases page](https://github.com/ShadCimm/UNIT99-E_OS/releases), or place release APKs in the `releases/` folder if you mirror them in git.
 2. Install the APK on your Android device.
 3. Set `Pip-OS` as your default Home app when Android asks.
 4. If your head unit does not open the Home launcher at boot, install `PipBooter.apk` and select it as the unit's startup/navigation app. See [PipBooter Setup](docs/PIPBOOTER.md).
 5. Grant the permissions needed for the features you plan to use. Important for media controls: open `SET > APPS` and grant notification access.
 6. Optional: add local radio stations in `Music/PipCarRadio/`.
-7. Optional: download or load offline maps from `SET > MAP`.
-8. Optional: pair an ELM327 Bluetooth OBD-II adapter and select it in `SET > OBD-II`.
+7. Optional: download a catalog map or import custom `.map`/`.poi` files from `SET > MAP`.
+8. Optional: open `SET > OBD-II`, tap `SCAN`, and select a powered ELM327 Bluetooth adapter. Prior pairing is not required; Pip-OS requests bonding only if the direct connection methods fail and the adapter requires it.
 
 Pip-OS is designed for Android 10 or newer head units and tablets. It runs in landscape orientation.
 
 ## Main Features
 
-- Pip-Boy style boot animation, CRT scanlines, color themes, sound effects, and terminal UI.
+- Pip-Boy style boot animation, CRT scanlines, Green, Amber, White, and Electric Blue themes, sound effects, and terminal UI.
 - Five main sections: `DASH`, `RADIO`, `STATS`, `APPS`, and `SET`.
 - Optional `PipBooter` helper APK for head units that can auto-launch a navigation app but do not boot directly into the Home launcher.
 - Custom two-panel dashboard with selectable widgets.
-- GPS speedometer, GPS info, offline map widget, media widget, clock, tachometer, coolant widget, OBD gauges, and Vault Boy display widgets.
-- Local folder-based radio stations with optional `station.ini` metadata.
+- GPS speedometer, GPS info, offline Map, Road View, media player, music visualizer, clock, tachometer, coolant, OBD gauges, and Vault Boy display widgets.
+- GPS-driven Road View with offline settlement and road names, compass direction, map-sourced speed limits, turning animation, and optional roadside Pip-Boys.
+- Waveform, Equalizer, and Spectrum visualizers for the dashboard and Radio, with independent saved modes and shared tuning.
+- Local folder-based radio stations with optional `station.ini` metadata, station favorites, and a `FAVOURITE RADIO MIX`.
 - External music player bridge for apps like Spotify, YouTube Music, Poweramp, and other Android media apps.
-- Offline Mapsforge map packages with POI markers and multiple active regions.
+- Offline Mapsforge map packages with POI markers, multiple active regions, and first-class custom `.map`/`.poi` imports that switch automatically with GPS coverage.
 - OBD-II telemetry for RPM, coolant, voltage, intake temp, MAF, engine load, speed, and DTC trouble codes.
+- Direct Classic/BLE device discovery, Classic SPP ELM327 validation, saved-MAC autoconnect, and a compatibility connection fallback for paired and unpaired adapters.
+- A customizable `STATS` center image with built-in presets, transparent PNG imports, and Monochrome or Color + Tint composition.
 - Full app drawer with configurable dashboard and top-bar shortcuts.
-- Configurable HUD, effects, themes, watermarks, shortcuts, OBD behavior, and gauge thresholds.
+- Configurable HUD, effects, themes, watermarks, visualizers, shortcuts, OBD behavior, and gauge thresholds.
 - Geiger counter SFX when coolant, voltage, and RPM are over configurable warning levels.
 
 ## Documentation
@@ -64,6 +68,10 @@ Pip-OS is designed for Android 10 or newer head units and tablets. It runs in la
 Vault Maintenance Unit 99-E is a fan-made project by Shadc.
 
 Pip-OS / PipCar is a personal fan launcher inspired by retrofuturistic terminal interfaces and the Fallout series.
+
+### Updates
+
+- [Download UNIT 99-E OS updates and view releases](https://github.com/ShadCimm/UNIT99-E_OS/releases)
 
 ### Support Development
 
