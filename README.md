@@ -1,21 +1,15 @@
 <div align="center">
-  <h1>Pip-OS</h1>
-  <h2>UNIT 99-E</h2>
+  <h1>UNIT 99-E OS</h1>
   <p><strong>Vault Maintenance Unit</strong></p>
 </div>
 
-Welcome to **Pip-OS for Unit 99-E**, a custom, Fallout-inspired Android car launcher explicitly designed for tablets and aftermarket Android head units.
+Welcome to **Unit 99-E OS**, a custom, Fallout-inspired Android car launcher explicitly designed for tablets and aftermarket Android head units.
 
 This launcher was designed and developed as the digital heart of the real-world [**Vault-Tec Hyundai Accent (Vault Maintenance Unit 99-E)**](https://www.reddit.com/r/Fallout/comments/1tp90gw/finally_took_my_custom_vaulttec_hyundai_accent/) project.
 
-Optimized to run smoothly on low-end and budget dashboard hardware, Pip-OS brings the wasteland aesthetic directly to your vehicle without sacrificing system performance.
+Optimized to run smoothly on low-end and budget dashboard hardware, this launcher brings the wasteland aesthetic directly to your vehicle without sacrificing system performance.
 
 This repository is intended for APK releases and user documentation only.
-
-
-## Gallery & Themes
-
-This release repo intentionally keeps the README text-first and does not embed screenshots.
 
 ## Quick Start
 
